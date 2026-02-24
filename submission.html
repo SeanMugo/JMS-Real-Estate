@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang=”en”>
+<head>
+  <meta charset=”UTF-8”>
+  <title>Add Property</title>
+  <meta name=”viewport” content=”width=device-width, initial-scale=1.0”>
+
+  <style>
+•	{
+      Margin: 0;
+      Padding: 0;
+      Box-sizing: border-box;
+      Font-family: Arial, sans-serif;
+    }
+
+    Body {
+      Background: #f4f6f9;
+      Padding: 30px;
+    }
+
+    .container {
+      Max-width: 800px;
+      Margin: auto;
+      Background: #ffffff;
+      Padding: 30px;
+      Border-radius: 12px;
+      Box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    H2 {
+      Margin-bottom: 20px;
+      Color: #333;
+      Text-align: center;
+    }
+
+    .form-group {
+      Margin-bottom: 20px;
+    }
+
+    Label {
+      Display: block;
+      Margin-bottom: 6px;
+      Font-weight: bold;
+      Font-size: 14px;
+      Color: #444;
+    }
+
+    Input, textarea, select {
+      Width: 100%;
+      Padding: 10px;
+      Border-radius: 8px;
+      Border: 1px solid #ccc;
+      Font-size: 14px;
+      Outline: none;
+      Transition: 0.3s;
+    }
+
+    Input:focus, textarea:focus, select:focus {
+      Border-color: #3b82f6;
+    }
+
+    Textarea {
+      Resize: vertical;
+      Min-height: 100px;
+    }
+
+    .row {
+      Display: flex;
+      Gap: 20px;
+    }
+
+    .row .form-group {
+      Flex: 1;
+    }
+
+    .btn {
+      Width: 100%;
+      Padding: 12px;
+      Background: #3b82f6;
+      Border: none;
+      Border-radius: 8px;
+      Color: white;
+      Font-size: 16px;
+      Cursor: pointer;
+      Transition: 0.3s;
+    }
+
+    .btn:hover {
+      Background: #2563eb;
+    }
+
+    @media (max-width: 600px) {
+      .row {
+        Flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class=”container”>
+    <h2>Add New Property</h2>
+
+    <form enctype=”multipart/form-data”>
+
+      <div class=”form-group”>
+        <label>Property Title</label>
+        <input type=”text” name=”title” placeholder=”e.g Modern 2 Bedroom Apartment in Karen” required>
+      </div>
+
+      <div class=”form-group”>
+        <label>Description</label>
+        <textarea name=”description” placeholder=”Describe the property…” required></textarea>
+      </div>
+
+      <div class=”row”>
+        <div class=”form-group”>
+          <label>Price (Ksh)</label>
+          <input type=”number” name=”price” placeholder="price of the property" required>
+        </div>
+
+        <div class=”form-group”>
+          <label>Location</label>
+          <input type=”text” name=”location” placeholder=”e.g Westlands, Nairobi” required>
+        </div>
+      </div>
+
+      <div class=”row”>
+        <div class=”form-group”>
+          <label>Bedrooms</label>
+          <input type=”number” name=”bedrooms” placeholder="number of berdooms" min=”0” required>
+        </div>
+
+        <div class=”form-group”>
+          <label>Bathrooms</label>
+          <input type=”number” name=”bathrooms” placeholder="number of bathrooms" min=”0” required>
+        </div>
+      </div>
+
+      <div class=”form-group”>
+        <label>Property Type</label>
+        <select name=”property_type” required>
+          <option value=””>Select Type</option>
+          <option>Apartment</option>
+          <option>Bedsitter</option>
+          <option>Maisonette</option>
+          <option>Villa</option>
+          <option>Bungalow</option>
+          <option>Studio</option>
+          <option>Commercial</option>
+        </select>
+      </div>
+
+      <div class=”form-group”>
+        <label>Upload Images</label>
+        <!-- <input type=”file” name=”images” accept=”image/*” multiple required> -->
+        <form enctype=”multipart/form-data”>
+          <input type=”file” name=”images” placeholder="upload image of the property" accept=”image/*” multiple required>
+        </form>
+        <label for="fileupload" class="btn">Choose Images</label>
+        <input id="fileupload" type="file"  style="display:none;">
+      </div>
+
+      <button type=”submit” class=”btn”>Submit Property</button>
+
+    </form>
+  </div>
+
+</body>
+</html>
+
